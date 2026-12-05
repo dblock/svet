@@ -19,7 +19,7 @@ There are no plugin-specific options; unknown options are errors. A custom confi
 
 ## Collision Policy
 
-The check compares full inventory paths using `caseFold(path.normalize("NFC")).normalize("NFC")`, with the full, default Unicode folding table supplied by the pinned `unicode-case-folding@1.1.2` dependency. It does not use locale-sensitive lowercasing, runtime downloads, or the host filesystem's case behavior.
+The check compares full inventory paths using `caseFold(path.normalize("NFC")).normalize("NFC")`, with the full, default Unicode folding table supplied by the pinned `unicode-case-folding@2.1.0` dependency. It does not use locale-sensitive lowercasing, runtime downloads, or the host filesystem's case behavior.
 
 NFC-equivalent spellings collide. Full folding also detects expansions such as `Straße` versus `STRASSE` and the equivalent Greek sigma forms. Default folding preserves the distinction between ordinary `i` and dotted `İ` unless the corresponding combining dot is present; it does not apply Turkish-specific rules. NFC does not perform general compatibility normalization, so full-width letters and ASCII letters are not implicitly identical.
 
