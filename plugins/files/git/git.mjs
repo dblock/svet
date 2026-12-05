@@ -30,6 +30,8 @@ export async function git(root, args, accepted = [0], configuration = []) {
       abort: abort.signal,
       completion: { onClose: true, onExit: false },
       allowEnvironment: Object.keys(environment),
+      // Permit the non-executable override this provider uses to disable filters.
+      allowConfig: ["filter.*.required"],
       // Preserve trusted caller settings without enabling unrelated command overrides.
       unsafe: {
         ...Object.fromEntries(
